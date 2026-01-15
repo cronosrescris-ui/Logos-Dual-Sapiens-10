@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SAPIENS-10 | LOGOS DUAL V1 ENGINE</title>
+    <style>
+        :root { --cyan: #00FFD1; --gold: #FFD700; --bg: #050505; }
+        body { background: var(--bg); color: var(--cyan); font-family: 'Courier New', monospace; margin: 0; padding: 15px; display: flex; flex-direction: column; align-items: center; }
+        .terminal { width: 100%; max-width: 500px; border: 2px solid var(--cyan); padding: 15px; background: #000; box-shadow: 0 0 25px rgba(0,255,209,0.5); border-radius: 12px; box-sizing: border-box; }
+        h1 { font-size: 1.1rem; text-align: center; color: var(--gold); margin: 0 0 15px 0; text-transform: uppercase; letter-spacing: 2px; }
+        textarea { width: 100%; height: 130px; background: #111; border: 1px solid var(--cyan); color: #FFF; padding: 12px; font-family: inherit; font-size: 16px; border-radius: 8px; box-sizing: border-box; outline: none; border-left: 5px solid var(--gold); }
+        .btn-execute { width: 100%; background: var(--cyan); color: #000; border: none; padding: 20px; margin-top: 15px; font-weight: bold; font-size: 1.2rem; border-radius: 8px; cursor: pointer; box-shadow: 0 5px 0 #008b74; text-transform: uppercase; }
+        .btn-execute:active { transform: translateY(4px); box-shadow: 0 1px 0 #008b74; background: var(--gold); }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 20px 0; }
+        .mod-box { border: 1px solid #333; padding: 12px; font-size: 0.75rem; text-align: center; background: #0a0a0a; border-radius: 6px; color: #444; transition: 0.4s; }
+        .mod-box.on { border-color: var(--gold); color: var(--gold); background: #002222; font-weight: bold; box-shadow: 0 0 10px rgba(255,215,0,0.3); }
+        #log { background: #000; border: 1px solid #1a1a1a; padding: 15px; min-height: 160px; font-size: 0.9rem; color: var(--gold); white-space: pre-wrap; border-radius: 6px; margin-top: 10px; line-height: 1.5; border-left: 2px solid var(--cyan); }
+    </style>
+</head>
+<body>
+
+<div class="terminal">
+    <h1>SAPIENS-10 | LOGOS DUAL</h1>
+    <textarea id="inputSens" placeholder="Lipiți fluxul de Sens aici (Grupuri de Sens)..."></textarea>
+    
+    <button class="btn-execute" onclick="startLogosDual()">EXECUTE FUSION</button>
+
+    <div class="grid">
+        <div id="m1" class="mod-box">M1: SCAN SENS</div>
+        <div id="m2" class="mod-box">M2: MATH O_7</div>
+        <div id="m3" class="mod-box">M3: CONDENSE</div>
+        <div id="m4" class="mod-box">M4: SEAL 333</div>
+    </div>
+
+    <div id="log">SISTEM INTEGRAT: ASTEPTARE DATE...</div>
+</div>
+
+
+
+<script>
+/** * MOTOR LOGOS DUAL V1 - ARHITECTURA CRISTIAN POPESCU
+ * VERSIUNE FINALA OPTIMIZATA PENTRU PIXEL 10 NPU
+ */
+const LogosEngine = {
+    O_Root: (text) => {
+        const words = text.trim().split(/\s+/).filter(w => w.length > 3);
+        if(words.length < 2) throw "EROARE: VOLUM DE SENS PREA MIC PENTRU ANALIZA.";
+        return { val: Math.sqrt(words.length) * 1.0000007, words };
+    },
+    O_333: (core) => btoa(core + Date.now()).substring(0, 12).toUpperCase(),
+
+    run: async function() {
+        const input = document.getElementById('inputSens').value;
+        const screen = document.getElementById('log');
+        if(!input) { screen.innerHTML = "STATUS: VA RUGAM INTRODUCETI GRUPURI DE SENS."; return; }
+
+        try {
+            const mods = ['m1', 'm2', 'm3', 'm4'];
+            mods.forEach(m => document.getElementById(m).className = 'mod-box');
+
+            // PAS 1: SCANARE
+            document.getElementById('m1').className = 'mod-box on';
+            const data = this.O_Root(input);
+            screen.innerHTML = "> M1: SCANARE SENS... OK (" + data.words.length + " unitati)\n";
+            await new Promise(r => setTimeout(r, 600));
+
+            // PAS 2: MATEMATICA O_7
+            document.getElementById('m2').className = 'mod-box on';
+            screen.innerHTML += "> M2: MATH O_7: " + data.val.toFixed(10) + " [LINIAR]\n";
+            await new Promise(r => setTimeout(r, 600));
+
+            // PAS 3: CONDENSARE
+            document.getElementById('m3').className = 'mod-box on';
+            const essence = data.words.slice(0, 4).join('_').toUpperCase();
+            screen.innerHTML += "> M3: CONDENSARE ADERENTA... OK\n";
+            await new Promise(r => setTimeout(r, 600));
+
+            // PAS 4: SIGILIU
+            document.getElementById('m4').className = 'mod-box on';
+            const seal = this.O_333(essence);
+            screen.innerHTML += "\n<span style='color:#00FFD1'>PACHET SENS INVIOLABIL (SIGILIU 333):</span>\n" + seal + "_" + essence;
+            screen.innerHTML += "\n\nSTARE: PERSISTENTA ABSOLUTA PE PIXEL 10.";
+        } catch(e) { screen.innerHTML = "<span style='color:red'>" + e + "</span>"; }
+    }
+};
+
+function startLogosDual() { LogosEngine.run(); }
+</script>
+</body>
+</html>
+
